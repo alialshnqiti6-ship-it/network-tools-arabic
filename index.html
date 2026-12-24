@@ -1,0 +1,2663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 أدوات مهندس الشبكات والدعم الفني</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00d4ff;
+            --secondary: #7b2ff7;
+            --accent: #ff6b6b;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --dark1: #0a0e27;
+            --dark2: #121533;
+            --dark3: #1a1f4e;
+            --card: rgba(255,255,255,0.03);
+            --border: rgba(255,255,255,0.08);
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark1);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== خلفية متحركة ===== */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-animation .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.05;
+            animation: float 20s infinite;
+        }
+        
+        .bg-animation .circle:nth-child(1) {
+            width: 600px; height: 600px;
+            background: var(--primary);
+            top: -200px; right: -200px;
+            animation-delay: 0s;
+        }
+        
+        .bg-animation .circle:nth-child(2) {
+            width: 400px; height: 400px;
+            background: var(--secondary);
+            bottom: -100px; left: -100px;
+            animation-delay: -5s;
+        }
+        
+        .bg-animation .circle:nth-child(3) {
+            width: 300px; height: 300px;
+            background: var(--accent);
+            top: 50%; left: 50%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(30px, 50px) scale(1.05); }
+        }
+        
+        /* ===== الهيدر ===== */
+        header {
+            background: linear-gradient(135deg, var(--dark2), var(--dark3));
+            border-bottom: 1px solid var(--border);
+            padding: 15px 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.3em;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-text p {
+            font-size: 0.75em;
+            color: #888;
+        }
+        
+        /* ===== القائمة ===== */
+        nav {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        nav button {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #aaa;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+        
+        nav button:hover, nav button.active {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary);
+            border-color: rgba(0,212,255,0.3);
+        }
+        
+        /* ===== المحتوى الرئيسي ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        /* ===== البانر ===== */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero p {
+            font-size: 1.15em;
+            color: #999;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2em;
+            font-weight: 900;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            color: #888;
+            font-size: 0.9em;
+        }
+        
+        /* ===== الأقسام ===== */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* ===== الكروت ===== */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        
+        .tool-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tool-card:hover::before {
+            opacity: 1;
+        }
+        
+        .tool-card:hover {
+            border-color: rgba(0,212,255,0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        
+        .tool-card h3 {
+            font-size: 1.25em;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* ===== عناصر الإدخال ===== */
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #bbb;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.04);
+            color: #fff;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0,212,255,0.1);
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        select option {
+            background: var(--dark2);
+            color: #fff;
+        }
+        
+        .input-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        /* ===== الأزرار ===== */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95em;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #0099cc);
+            color: #000;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            box-shadow: 0 5px 25px rgba(0,212,255,0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), #5b1fd4);
+            color: #fff;
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .btn-secondary:hover {
+            box-shadow: 0 5px 25px rgba(123,47,247,0.4);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: #fff;
+            width: 100%;
+            margin-top: 8px;
+        }
+        
+        .btn-small {
+            padding: 6px 14px;
+            font-size: 0.8em;
+        }
+        
+        /* ===== النتائج ===== */
+        .result-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            direction: ltr;
+            text-align: left;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.7;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .result-box.arabic {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .result-highlight {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .result-success { color: var(--success); }
+        .result-error { color: var(--accent); }
+        .result-warning { color: var(--warning); }
+        
+        /* ===== جداول ===== */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.85em;
+        }
+        
+        .data-table th {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary);
+            padding: 12px;
+            text-align: right;
+            border: 1px solid var(--border);
+            font-weight: 700;
+        }
+        
+        .data-table td {
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            text-align: right;
+            direction: ltr;
+        }
+        
+        .data-table tr:hover td {
+            background: rgba(0,212,255,0.03);
+        }
+        
+        /* ===== التبويبات ===== */
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tab-btn {
+            padding: 8px 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: #aaa;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active, .tab-btn:hover {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* ===== نصائح ===== */
+        .tip-box {
+            background: rgba(46, 204, 113, 0.08);
+            border: 1px solid rgba(46, 204, 113, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: var(--success);
+        }
+        
+        .warning-box {
+            background: rgba(243, 156, 18, 0.08);
+            border: 1px solid rgba(243, 156, 18, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: var(--warning);
+        }
+        
+        .danger-box {
+            background: rgba(255, 107, 107, 0.08);
+            border: 1px solid rgba(255, 107, 107, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            font-size: 0.9em;
+            color: var(--accent);
+        }
+        
+        /* ===== أوامر ===== */
+        .cmd-block {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .cmd-block .cmd-label {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--primary);
+            color: #000;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: 700;
+        }
+        
+        .cmd-block code {
+            color: #58a6ff;
+            font-size: 0.9em;
+        }
+        
+        .cmd-block .comment {
+            color: #8b949e;
+        }
+        
+        .cmd-block .output {
+            color: #7ee787;
+        }
+        
+        /* ===== قائمة المراجع ===== */
+        .ref-list {
+            list-style: none;
+        }
+        
+        .ref-list li {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+            cursor: default;
+        }
+        
+        .ref-list li:hover {
+            background: rgba(0,212,255,0.03);
+        }
+        
+        .ref-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .ref-list .port {
+            background: rgba(0,212,255,0.1);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 0.9em;
+            min-width: 65px;
+            text-align: center;
+        }
+        
+        .ref-list .name {
+            flex: 1;
+            margin: 0 15px;
+            font-weight: 600;
+        }
+        
+        .ref-list .desc {
+            color: #888;
+            font-size: 0.85em;
+        }
+        
+        /* ===== بحث ===== */
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            padding-right: 45px;
+        }
+        
+        .search-box .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+        
+        /* ===== أكورديون ===== */
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .accordion-header {
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.02);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            transition: background 0.3s;
+        }
+        
+        .accordion-header:hover {
+            background: rgba(0,212,255,0.05);
+        }
+        
+        .accordion-body {
+            display: none;
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            line-height: 2;
+        }
+        
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+        
+        .accordion-item.open .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .accordion-arrow {
+            transition: transform 0.3s;
+        }
+        
+        /* ===== فوتر ===== */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            color: #666;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        footer .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        /* ===== متجاوب ===== */
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                justify-content: center;
+            }
+            
+            nav button {
+                font-size: 0.8em;
+                padding: 6px 12px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8em;
+            }
+            
+            .hero-stats {
+                gap: 20px;
+            }
+            
+            .input-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+        
+        /* ===== Scrollbar ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--dark1);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        
+        /* ===== إشعار ===== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100px);
+            background: var(--success);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 700;
+            z-index: 9999;
+            transition: transform 0.4s ease;
+            box-shadow: 0 5px 30px rgba(46,204,113,0.4);
+        }
+        
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        
+        /* ===== عداد مباشر ===== */
+        .live-time {
+            background: rgba(0,212,255,0.08);
+            border: 1px solid rgba(0,212,255,0.15);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+        
+        .live-time .time-value {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--primary);
+            direction: ltr;
+        }
+
+        /* اختصارات */
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 10px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .shortcut-item kbd {
+            background: rgba(0,212,255,0.15);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 0.85em;
+            font-weight: bold;
+        }
+
+        .copy-btn {
+            background: rgba(0,212,255,0.1);
+            border: 1px solid rgba(0,212,255,0.2);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.75em;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0,212,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<!-- خلفية متحركة -->
+<div class="bg-animation">
+    <div class="circle"></div>
+    <div class="circle"></div>
+    <div class="circle"></div>
+</div>
+
+<!-- إشعار -->
+<div class="notification" id="notification">✅ تم النسخ بنجاح!</div>
+
+<!-- الهيدر -->
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <div class="logo-icon">🌐</div>
+            <div class="logo-text">
+                <h1>أدوات مهندس الشبكات</h1>
+                <p>مجانية ومفتوحة المصدر 🇸🇦</p>
+            </div>
+        </div>
+        <nav id="mainNav">
+            <button class="active" onclick="showSection('home')">🏠 الرئيسية</button>
+            <button onclick="showSection('network')">🌍 أدوات الشبكات</button>
+            <button onclick="showSection('commands')">💻 أوامر النظام</button>
+            <button onclick="showSection('support')">🔧 الدعم الفني</button>
+            <button onclick="showSection('reference')">📚 المراجع</button>
+            <button onclick="showSection('tools')">🛠️ أدوات عامة</button>
+        </nav>
+    </div>
+</header>
+
+<!-- المحتوى -->
+<div class="container">
+
+    <!-- ===== الرئيسية ===== -->
+    <div class="section active" id="section-home">
+        <div class="hero">
+            <h2>🌐 أدوات مهندس الشبكات والدعم الفني</h2>
+            <p>مجموعة شاملة من الأدوات المجانية لمهندسي الشبكات وفنيي الدعم الفني ومديري الأنظمة - كل اللي تحتاجه في مكان واحد وبالعربي</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">أداة مجانية</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">أمر ومرجع</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">متوفر دائماً</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">مجاني</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- الوقت الحالي -->
+        <div class="live-time">
+            <div>🕐 الوقت الحالي</div>
+            <div class="time-value" id="liveClock">--:--:--</div>
+            <div id="liveDate" style="color:#888; margin-top:5px;"></div>
+        </div>
+        
+        <!-- بطاقات سريعة -->
+        <div class="tools-grid">
+            <div class="tool-card" onclick="showSection('network')" style="cursor:pointer;">
+                <h3>🌍 أدوات الشبكات</h3>
+                <p style="color:#999; line-height:1.8;">
+                    حاسبة IP والـ Subnet - محول ثنائي - حاسبة عرض النطاق - مرجع المنافذ - دليل الكابلات
+                </p>
+            </div>
+            <div class="tool-card" onclick="showSection('commands')" style="cursor:pointer;">
+                <h3>💻 أوامر النظام</h3>
+                <p style="color:#999; line-height:1.8;">
+                    أوامر Windows - أوامر Linux - أوامر الشبكات - PowerShell - CMD
+                </p>
+            </div>
+            <div class="tool-card" onclick="showSection('support')" style="cursor:pointer;">
+                <h3>🔧 الدعم الفني</h3>
+                <p style="color:#999; line-height:1.8;">
+                    دليل حل المشاكل - اختصارات لوحة المفاتيح - نصائح - صيانة
+                </p>
+            </div>
+            <div class="tool-card" onclick="showSection('reference')" style="cursor:pointer;">
+                <h3>📚 المراجع</h3>
+                <p style="color:#999; line-height:1.8;">
+                    منافذ الشبكات - أكواد HTTP - أنواع الكابلات - بروتوكولات
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== أدوات الشبكات ===== -->
+    <div class="section" id="section-network">
+        <h2 class="section-title">🌍 أدوات الشبكات</h2>
+        
+        <div class="tools-grid">
+            
+            <!-- حاسبة Subnet -->
+            <div class="tool-card">
+                <h3>🧮 حاسبة IP و Subnet</h3>
+                <label>عنوان IP:</label>
+                <input type="text" id="ipAddress" placeholder="192.168.1.0" value="192.168.1.0" dir="ltr">
+                
+                <div class="input-row">
+                    <div>
+                        <label>قناع الشبكة (CIDR):</label>
+                        <select id="cidr">
+                            <option value="8">/8 - 255.0.0.0</option>
+                            <option value="16">/16 - 255.255.0.0</option>
+                            <option value="24" selected>/24 - 255.255.255.0</option>
+                            <option value="25">/25 - 255.255.255.128</option>
+                            <option value="26">/26 - 255.255.255.192</option>
+                            <option value="27">/27 - 255.255.255.224</option>
+                            <option value="28">/28 - 255.255.255.240</option>
+                            <option value="29">/29 - 255.255.255.248</option>
+                            <option value="30">/30 - 255.255.255.252</option>
+                            <option value="32">/32 - 255.255.255.255</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>نوع IP:</label>
+                        <select id="ipType">
+                            <option value="ipv4">IPv4</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="calculateSubnet()">
+                    🧮 احسب
+                </button>
+                
+                <div class="result-box" id="subnetResult"></div>
+            </div>
+            
+            <!-- محول ثنائي -->
+            <div class="tool-card">
+                <h3>🔄 محول الأنظمة العددية</h3>
+                <label>أدخل الرقم:</label>
+                <input type="text" id="numInput" placeholder="أدخل الرقم" dir="ltr">
+                
+                <label>من نظام:</label>
+                <select id="numFrom">
+                    <option value="dec">عشري (Decimal)</option>
+                    <option value="bin">ثنائي (Binary)</option>
+                    <option value="hex">سداسي عشر (Hex)</option>
+                    <option value="oct">ثماني (Octal)</option>
+                </select>
+                
+                <button class="btn btn-primary" onclick="convertNumber()">
+                    🔄 تحويل
+                </button>
+                
+                <div class="result-box" id="numResult"></div>
+            </div>
+            
+            <!-- حاسبة عرض النطاق -->
+            <div class="tool-card">
+                <h3>📊 حاسبة عرض النطاق الترددي</h3>
+                
+                <label>حجم الملف / البيانات:</label>
+                <div class="input-row">
+                    <input type="number" id="dataSize" placeholder="100" value="100" dir="ltr">
+                    <select id="dataUnit">
+                        <option value="bits">بت (bits)</option>
+                        <option value="bytes">بايت (Bytes)</option>
+                        <option value="KB">كيلوبايت (KB)</option>
+                        <option value="MB" selected>ميجابايت (MB)</option>
+                        <option value="GB">جيجابايت (GB)</option>
+                        <option value="TB">تيرابايت (TB)</option>
+                    </select>
+                </div>
+                
+                <label>سرعة الاتصال:</label>
+                <div class="input-row">
+                    <input type="number" id="bandwidth" placeholder="100" value="100" dir="ltr">
+                    <select id="bandwidthUnit">
+                        <option value="Kbps">كيلوبت/ثانية (Kbps)</option>
+                        <option value="Mbps" selected>ميجابت/ثانية (Mbps)</option>
+                        <option value="Gbps">جيجابت/ثانية (Gbps)</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-primary" onclick="calculateBandwidth()">
+                    📊 احسب وقت التحميل
+                </button>
+                
+                <div class="result-box" id="bandwidthResult"></div>
+            </div>
+            
+            <!-- محول IP لثنائي -->
+            <div class="tool-card">
+                <h3>🔢 محول IP إلى ثنائي</h3>
+                <label>أدخل عنوان IP:</label>
+                <input type="text" id="ipToBin" placeholder="192.168.1.1" dir="ltr">
+                
+                <button class="btn btn-primary" onclick="ipToBinary()">
+                    🔢 تحويل
+                </button>
+                
+                <div class="result-box" id="ipBinResult"></div>
+            </div>
+            
+            <!-- حاسبة VLSM -->
+            <div class="tool-card">
+                <h3>📐 حاسبة عدد الأجهزة في الشبكة</h3>
+                <label>اختر قناع الشبكة:</label>
+                <select id="hostCidr">
+                    <option value="8">/8</option>
+                    <option value="16">/16</option>
+                    <option value="20">/20</option>
+                    <option value="22">/22</option>
+                    <option value="24" selected>/24</option>
+                    <option value="25">/25</option>
+                    <option value="26">/26</option>
+                    <option value="27">/27</option>
+                    <option value="28">/28</option>
+                    <option value="29">/29</option>
+                    <option value="30">/30</option>
+                </select>
+                
+                <button class="btn btn-primary" onclick="calculateHosts()">
+                    📐 احسب
+                </button>
+                
+                <div class="result-box" id="hostResult"></div>
+            </div>
+            
+            <!-- حاسبة RAID -->
+            <div class="tool-card">
+                <h3>💽 حاسبة RAID</h3>
+                <div class="input-row">
+                    <div>
+                        <label>عدد الأقراص:</label>
+                        <input type="number" id="raidDisks" value="4" min="2" max="16" dir="ltr">
+                    </div>
+                    <div>
+                        <label>حجم القرص (GB):</label>
+                        <input type="number" id="raidSize" value="1000" dir="ltr">
+                    </div>
+                </div>
+                
+                <label>نوع RAID:</label>
+                <select id="raidType">
+                    <option value="0">RAID 0 - Striping</option>
+                    <option value="1">RAID 1 - Mirroring</option>
+                    <option value="5">RAID 5 - Striping + Parity</option>
+                    <option value="6">RAID 6 - Double Parity</option>
+                    <option value="10">RAID 10 - 1+0</option>
+                </select>
+                
+                <button class="btn btn-primary" onclick="calculateRAID()">
+                    💽 احسب
+                </button>
+                
+                <div class="result-box" id="raidResult"></div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ===== أوامر النظام ===== -->
+    <div class="section" id="section-commands">
+        <h2 class="section-title">💻 أوامر النظام</h2>
+        
+        <div class="tab-buttons">
+            <button class="tab-btn active" onclick="showTab('cmd-net', this)">🌐 أوامر الشبكات</button>
+            <button class="tab-btn" onclick="showTab('cmd-win', this)">🪟 Windows CMD</button>
+            <button class="tab-btn" onclick="showTab('cmd-ps', this)">⚡ PowerShell</button>
+            <button class="tab-btn" onclick="showTab('cmd-linux', this)">🐧 Linux</button>
+            <button class="tab-btn" onclick="showTab('cmd-cisco', this)">📡 Cisco</button>
+        </div>
+        
+        <!-- أوامر الشبكات -->
+        <div class="tab-content active" id="tab-cmd-net">
+            <div class="tool-card">
+                <h3>🌐 أوامر الشبكات الأساسية</h3>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># عرض إعدادات الشبكة</span>
+ipconfig /all                    <span class="comment"># Windows</span>
+ifconfig                         <span class="comment"># Linux قديم</span>
+ip addr show                     <span class="comment"># Linux جديد</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># اختبار الاتصال</span>
+ping google.com                  <span class="comment"># اختبار اتصال</span>
+ping -t 192.168.1.1              <span class="comment"># ping مستمر</span>
+ping -n 10 8.8.8.8               <span class="comment"># 10 حزم فقط</span>
+ping -l 1000 192.168.1.1         <span class="comment"># حجم حزمة محدد</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># تتبع المسار</span>
+tracert google.com               <span class="comment"># Windows</span>
+traceroute google.com            <span class="comment"># Linux/Mac</span>
+pathping google.com              <span class="comment"># Windows متقدم</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># DNS</span>
+nslookup google.com              <span class="comment"># استعلام DNS</span>
+nslookup -type=MX domain.com     <span class="comment"># سجلات البريد</span>
+nslookup -type=NS domain.com     <span class="comment"># خوادم الأسماء</span>
+nslookup -type=A domain.com      <span class="comment"># سجلات A</span>
+ipconfig /flushdns               <span class="comment"># مسح DNS كاش</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># اتصالات ومنافذ</span>
+netstat -an                      <span class="comment"># كل الاتصالات</span>
+netstat -b                       <span class="comment"># مع اسم البرنامج</span>
+netstat -tulnp                   <span class="comment"># Linux منافذ مفتوحة</span>
+ss -tulnp                        <span class="comment"># Linux بديل netstat</span>
+netstat -o                       <span class="comment"># مع PID</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD</span>
+                    <code>
+<span class="comment"># إعدادات الشبكة</span>
+ipconfig /release                <span class="comment"># تحرير IP</span>
+ipconfig /renew                  <span class="comment"># تجديد IP</span>
+ipconfig /flushdns               <span class="comment"># مسح DNS</span>
+ipconfig /displaydns             <span class="comment"># عرض DNS كاش</span>
+arp -a                           <span class="comment"># جدول ARP</span>
+route print                      <span class="comment"># جدول التوجيه</span>
+nbtstat -n                       <span class="comment"># جدول NetBIOS</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">CMD / Terminal</span>
+                    <code>
+<span class="comment"># أوامر شبكات متقدمة</span>
+netsh wlan show profiles                    <span class="comment"># شبكات WiFi محفوظة</span>
+netsh wlan show profile name="WiFiName" key=clear  <span class="comment"># كلمة سر WiFi</span>
+netsh interface ip show config               <span class="comment"># إعدادات IP</span>
+nmap -sP 192.168.1.0/24                     <span class="comment"># فحص الشبكة</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أوامر Windows -->
+        <div class="tab-content" id="tab-cmd-win">
+            <div class="tool-card">
+                <h3>🪟 أوامر Windows CMD</h3>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Windows CMD</span>
+                    <code>
+<span class="comment"># أوامر النظام الأساسية</span>
+systeminfo                          <span class="comment"># معلومات النظام</span>
+hostname                            <span class="comment"># اسم الجهاز</span>
+whoami                              <span class="comment"># المستخدم الحالي</span>
+tasklist                            <span class="comment"># العمليات الجارية</span>
+taskkill /IM program.exe /F         <span class="comment"># إيقاف برنامج</span>
+shutdown /r /t 0                   <span class="comment"># إعادة تشغيل</span>
+shutdown /s /t 0                   <span class="comment"># إيقاف تشغيل</span>
+sfc /scannow                        <span class="comment"># فحص ملفات النظام</span>
+chkdsk C: /f /r                    <span class="comment"># فحص القرص</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Windows CMD</span>
+                    <code>
+<span class="comment"># إدارة الأقراص والملفات</span>
+diskpart                            <span class="comment"># إدارة الأقراص</span>
+wmic diskdrive get model,size      <span class="comment"># معلومات الأقراص</span>
+dir                                 <span class="comment"># عرض الملفات</span>
+tree /F                             <span class="comment"># شجرة الملفات</span>
+robocopy source dest /E            <span class="comment"># نسخ متقدم</span>
+cipher /w:C:\                      <span class="comment"># مسح آمن</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Windows CMD</span>
+                    <code>
+<span class="comment"># إدارة المستخدمين</span>
+net user                            <span class="comment"># قائمة المستخدمين</span>
+net user username password /add     <span class="comment"># إضافة مستخدم</span>
+net localgroup administrators username /add  <span class="comment"># صلاحيات مدير</span>
+net user username /delete           <span class="comment"># حذف مستخدم</span>
+net accounts                        <span class="comment"># سياسات الحسابات</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Windows CMD</span>
+                    <code>
+<span class="comment"># صيانة وإصلاح</span>
+DISM /Online /Cleanup-Image /RestoreHealth   <span class="comment"># إصلاح صورة النظام</span>
+sfc /scannow                                  <span class="comment"># فحص ملفات النظام</span>
+dism /online /cleanup-image /startcomponentcleanup  <span class="comment"># تنظيف</span>
+cleanmgr                                      <span class="comment"># تنظيف القرص</span>
+msconfig                                      <span class="comment"># إعدادات بدء التشغيل</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PowerShell -->
+        <div class="tab-content" id="tab-cmd-ps">
+            <div class="tool-card">
+                <h3>⚡ أوامر PowerShell</h3>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">PowerShell</span>
+                    <code>
+<span class="comment"># معلومات النظام</span>
+Get-ComputerInfo                              <span class="comment"># معلومات شاملة</span>
+Get-WmiObject Win32_OperatingSystem            <span class="comment"># نظام التشغيل</span>
+Get-WmiObject Win32_Processor                  <span class="comment"># المعالج</span>
+Get-WmiObject Win32_PhysicalMemory             <span class="comment"># الرام</span>
+Get-WmiObject Win32_DiskDrive                  <span class="comment"># الأقراص</span>
+Get-Process | Sort-Object CPU -Descending     <span class="comment"># العمليات الأكثر استهلاكاً</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">PowerShell</span>
+                    <code>
+<span class="comment"># إدارة الشبكة</span>
+Get-NetIPAddress                               <span class="comment"># عناوين IP</span>
+Get-NetAdapter                                 <span class="comment"># كروت الشبكة</span>
+Get-NetTCPConnection                           <span class="comment"># اتصالات TCP</span>
+Get-DnsClientServerAddress                     <span class="comment"># خوادم DNS</span>
+Test-NetConnection google.com -Port 443        <span class="comment"># اختبار منفذ</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">PowerShell</span>
+                    <code>
+<span class="comment"># إدارة الخدمات</span>
+Get-Service                                    <span class="comment"># كل الخدمات</span>
+Get-Service | Where Status -eq "Running"       <span class="comment"># الخدمات الشغالة</span>
+Start-Service -Name "Spooler"                  <span class="comment"># تشغيل خدمة</span>
+Stop-Service -Name "Spooler"                   <span class="comment"># إيقاف خدمة</span>
+Restart-Service -Name "Spooler"                <span class="comment"># إعادة تشغيل</span>
+Set-Service -Name "Spooler" -StartupType Disabled  <span class="comment"># تعطيل</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">PowerShell</span>
+                    <code>
+<span class="comment"># إدارة المستخدمين</span>
+Get-LocalUser                                  <span class="comment"># المستخدمين المحليين</span>
+New-LocalUser -Name "user" -Password (ConvertTo-SecureString "Pass123" -AsPlainText -Force) <span class="comment"># إنشاء مستخدم</span>
+Add-LocalGroupMember -Group "Administrators" -Member "user"  <span class="comment"># صلاحيات مدير</span>
+Disable-LocalUser -Name "user"                 <span class="comment"># تعطيل مستخدم</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Linux -->
+        <div class="tab-content" id="tab-cmd-linux">
+            <div class="tool-card">
+                <h3>🐧 أوامر Linux</h3>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Linux Terminal</span>
+                    <code>
+<span class="comment"># معلومات النظام</span>
+uname -a                            <span class="comment"># معلومات النواة</span>
+lsb_release -a                      <span class="comment"># توزيعة لينكس</span>
+cat /etc/os-release                 <span class="comment"># إصدار النظام</span>
+lscpu                               <span class="comment"># معلومات المعالج</span>
+free -h                             <span class="comment"># الذاكرة</span>
+df -h                               <span class="comment"># مساحة الأقراص</span>
+top                                 <span class="comment"># مراقبة النظام</span>
+htop                                <span class="comment"># مراقبة متقدمة</span>
+uptime                              <span class="comment"># مدة تشغيل النظام</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Linux Terminal</span>
+                    <code>
+<span class="comment"># إدارة الملفات</span>
+ls -la                              <span class="comment"># عرض الملفات بالتفصيل</span>
+find / -name "filename"             <span class="comment"># البحث عن ملف</span>
+chmod 755 file                      <span class="comment"># تغيير الصلاحيات</span>
+chown user:group file               <span class="comment"># تغيير المالك</span>
+tar -czvf archive.tar.gz folder     <span class="comment"># ضغط ملفات</span>
+tar -xzvf archive.tar.gz            <span class="comment"># فك الضغط</span>
+rsync -av source/ dest/             <span class="comment"># مزامنة ملفات</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Linux Terminal</span>
+                    <code>
+<span class="comment"># إدارة الخدمات (systemd)</span>
+systemctl status service             <span class="comment"># حالة خدمة</span>
+systemctl start service              <span class="comment"># تشغيل خدمة</span>
+systemctl stop service               <span class="comment"># إيقاف خدمة</span>
+systemctl enable service             <span class="comment"># تفعيل عند الإقلاع</span>
+systemctl restart service            <span class="comment"># إعادة تشغيل</span>
+journalctl -u service -f             <span class="comment"># سجل الخدمة</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Linux Terminal</span>
+                    <code>
+<span class="comment"># إدارة الحزم</span>
+apt update && apt upgrade           <span class="comment"># Ubuntu/Debian تحديث</span>
+apt install package                 <span class="comment"># تثبيت حزمة</span>
+yum install package                 <span class="comment"># CentOS/RHEL تثبيت</span>
+dnf install package                 <span class="comment"># Fedora تثبيت</span>
+apt remove package                  <span class="comment"># حذف حزمة</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Linux Terminal</span>
+                    <code>
+<span class="comment"># جدار الحماية</span>
+ufw status                          <span class="comment"># حالة جدار الحماية</span>
+ufw allow 22/tcp                    <span class="comment"># فتح منفذ SSH</span>
+ufw allow 80/tcp                    <span class="comment"># فتح منفذ HTTP</span>
+ufw deny 3306                       <span class="comment"># إغلاق منفذ MySQL</span>
+ufw enable                          <span class="comment"># تفعيل جدار الحماية</span>
+iptables -L -n                      <span class="comment"># قواعد iptables</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cisco -->
+        <div class="tab-content" id="tab-cmd-cisco">
+            <div class="tool-card">
+                <h3>📡 أوامر Cisco</h3>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Cisco IOS</span>
+                    <code>
+<span class="comment"># أوامر العرض (Show)</span>
+show running-config                  <span class="comment"># الإعدادات الحالية</span>
+show startup-config                  <span class="comment"># إعدادات بدء التشغيل</span>
+show ip interface brief              <span class="comment"># ملخص المنافذ</span>
+show interfaces                      <span class="comment"># تفاصيل المنافذ</span>
+show vlan brief                      <span class="comment"># شبكات VLAN</span>
+show ip route                        <span class="comment"># جدول التوجيه</span>
+show mac address-table               <span class="comment"># جدول MAC</span>
+show cdp neighbors                   <span class="comment"># الأجهزة المتصلة</span>
+show version                         <span class="comment"># إصدار النظام</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Cisco IOS</span>
+                    <code>
+<span class="comment"># إعدادات أساسية</span>
+enable                               <span class="comment"># وضع الامتيازات</span>
+configure terminal                   <span class="comment"># وضع الإعداد</span>
+hostname Router1                     <span class="comment"># تغيير اسم الجهاز</span>
+enable secret password               <span class="comment"># كلمة سر التفعيل</span>
+line console 0                       <span class="comment"># إعدادات الكونسول</span>
+line vty 0 4                         <span class="comment"># إعدادات Telnet/SSH</span>
+service password-encryption          <span class="comment"># تشفير كلمات السر</span>
+banner motd # Welcome #              <span class="comment"># رسالة ترحيب</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Cisco IOS</span>
+                    <code>
+<span class="comment"># إعداد VLAN</span>
+vlan 10                              <span class="comment"># إنشاء VLAN 10</span>
+name Sales                           <span class="comment"># تسمية VLAN</span>
+interface fa0/1                      <span class="comment"># دخول المنفذ</span>
+switchport mode access               <span class="comment"># وصول</span>
+switchport access vlan 10            <span class="comment"># ربط بـ VLAN 10</span>
+interface fa0/24                     <span class="comment"># منفذ Trunk</span>
+switchport mode trunk                <span class="comment"># وضع Trunk</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Cisco IOS</span>
+                    <code>
+<span class="comment"># إعداد IP على المنفذ</span>
+interface GigabitEthernet0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown                          <span class="comment"># تشغيل المنفذ</span>
+description LAN Connection           <span class="comment"># وصف المنفذ</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+                
+                <div class="cmd-block">
+                    <span class="cmd-label">Cisco IOS</span>
+                    <code>
+<span class="comment"># حفظ الإعدادات</span>
+copy running-config startup-config   <span class="comment"># حفظ</span>
+write memory                         <span class="comment"># حفظ (اختصار)</span>
+reload                               <span class="comment"># إعادة تشغيل</span>
+                    </code>
+                    <button class="copy-btn" onclick="copyCmd(this)">📋 نسخ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== الدعم الفني ===== -->
+    <div class="section" id="section-support">
+        <h2 class="section-title">🔧 الدعم الفني</h2>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <h3>🔍 دليل حل المشاكل</h3>
+                
+                <!-- مشكلة 1 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🌐 لا يوجد اتصال بالإنترنت</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ تأكد من توصيل الكابل أو الاتصال بالواي فاي<br>
+                        2️⃣ <code>ipconfig</code> - تأكد إن الجهاز عنده IP<br>
+                        3️⃣ <code>ping 127.0.0.1</code> - اختبار كرت الشبكة<br>
+                        4️⃣ <code>ping [البوابة]</code> - اختبار الاتصال بالراوتر<br>
+                        5️⃣ <code>ping 8.8.8.8</code> - اختبار الاتصال بالإنترنت<br>
+                        6️⃣ <code>ping google.com</code> - اختبار DNS<br>
+                        7️⃣ <code>ipconfig /release</code> ثم <code>/renew</code><br>
+                        8️⃣ <code>ipconfig /flushdns</code> - مسح كاش DNS<br>
+                        9️⃣ أعد تشغيل الراوتر والمودم<br>
+                        🔟 تأكد من إعدادات DNS: <code>8.8.8.8</code> و <code>8.8.4.4</code><br>
+                        <div class="tip-box">💡 إذا الـ ping على IP يشتغل بس الاسم ما يشتغل = مشكلة DNS</div>
+                    </div>
+                </div>
+                
+                <!-- مشكلة 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🐢 الإنترنت بطيء</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ اختبر السرعة على <code>speedtest.net</code><br>
+                        2️⃣ قارن السرعة المتعاقد عليها بالفعلية<br>
+                        3️⃣ <code>ping -t 8.8.8.8</code> - شوف الـ Latency<br>
+                        4️⃣ <code>tracert google.com</code> - شوف وين البطء<br>
+                        5️⃣ تأكد ما فيه أحد يسحب ملفات كبيرة (Torrent)<br>
+                        6️⃣ <code>netstat -b</code> - شوف البرامج اللي تستهلك النت<br>
+                        7️⃣ أعد تشغيل الراوتر<br>
+                        8️⃣ غيّر قناة الواي فاي (WiFi Channel)<br>
+                        9️⃣ تأكد من تحديث Firmware الراوتر<br>
+                        🔟 جرب اتصال سلكي (Ethernet) وقارن<br>
+                        <div class="warning-box">⚠️ إذا سلكي سريع ولاسلكي بطيء = مشكلة واي فاي (تداخل أو بعد)</div>
+                    </div>
+                </div>
+                
+                <!-- مشكلة 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>💻 الجهاز بطيء</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ افتح Task Manager (<code>Ctrl+Shift+Esc</code>)<br>
+                        2️⃣ شوف CPU و RAM و Disk Usage<br>
+                        3️⃣ رتب العمليات حسب الاستهلاك وأوقف غير الضروري<br>
+                        4️⃣ <code>msconfig</code> - أوقف برامج بدء التشغيل<br>
+                        5️⃣ امسح ملفات Temp: <code>%temp%</code><br>
+                        6️⃣ <code>cleanmgr</code> - تنظيف القرص<br>
+                        7️⃣ <code>sfc /scannow</code> - فحص ملفات النظام<br>
+                        8️⃣ افحص من الفيروسات (Windows Defender)<br>
+                        9️⃣ تأكد إن القرص ما فيه مشاكل: <code>chkdsk C: /f</code><br>
+                        🔟 إذا HDD، فكر بالترقية لـ SSD<br>
+                        <div class="tip-box">💡 SSD + رام 8GB على الأقل = فرق كبير في السرعة</div>
+                    </div>
+                </div>
+                
+                <!-- مشكلة 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🖨️ الطابعة لا تعمل</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ تأكد إن الطابعة شغالة ومتصلة (كابل أو واي فاي)<br>
+                        2️⃣ تأكد إنها الطابعة الافتراضية الصحيحة<br>
+                        3️⃣ أوقف خدمة Print Spooler وأعد تشغيلها:<br>
+                        <code>net stop spooler</code><br>
+                        <code>net start spooler</code><br>
+                        4️⃣ امسح قائمة الطباعة المعلقة<br>
+                        5️⃣ أعد تثبيت التعريف (Driver)<br>
+                        6️⃣ تأكد من مسح USB Port مختلف<br>
+                        7️⃣ إذا شبكة: تأكد من IP الطابعة والـ ping<br>
+                        <div class="tip-box">💡 80% من مشاكل الطابعات تنحل بإعادة تشغيل خدمة Print Spooler</div>
+                    </div>
+                </div>
+                
+                <!-- مشكلة 5 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🔐 نسيت كلمة سر الويندوز</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات الحل:</strong><br>
+                        1️⃣ جرب الدخول بحساب Microsoft أونلاين<br>
+                        2️⃣ استخدم خيار "Forgot Password" في شاشة الدخول<br>
+                        3️⃣ إذا حساب محلي، استخدم حساب مدير ثاني<br>
+                        4️⃣ Advanced Startup → Safe Mode → CMD:<br>
+                        <code>net user username newpassword</code><br>
+                        5️⃣ استخدم Hiren's Boot CD (أداة خارجية)<br>
+                        <div class="warning-box">⚠️ هذي الطرق للأجهزة اللي تملكها أو عندك إذن الوصول لها فقط</div>
+                    </div>
+                </div>
+                
+                <!-- مشكلة 6 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>🔵 الشاشة الزرقاء (BSOD)</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ اقرأ كود الخطأ في الشاشة الزرقاء وصوّره<br>
+                        2️⃣ دوّن اسم الملف المسبب للمشكلة<br>
+                        3️⃣ ابحث عن كود الخطأ في Google<br>
+                        4️⃣ أشهر الأسباب:<br>
+                        &nbsp;&nbsp;&nbsp;• <code>MEMORY_MANAGEMENT</code> = مشكلة رام<br>
+                        &nbsp;&nbsp;&nbsp;• <code>DRIVER_IRQL_NOT_LESS_OR_EQUAL</code> = مشكلة تعريف<br>
+                        &nbsp;&nbsp;&nbsp;• <code>CRITICAL_PROCESS_DIED</code> = ملفات نظام تالفة<br>
+                        5️⃣ <code>sfc /scannow</code> - إصلاح ملفات النظام<br>
+                        6️⃣ <code>chkdsk C: /f /r</code> - فحص القرص<br>
+                        7️⃣ حدّث التعريفات (Drivers)<br>
+                        8️⃣ أزل أي هاردوير جديد ركبته<br>
+                        9️⃣ Event Viewer → Windows Logs → System<br>
+                        <div class="danger-box">🔴 إذا المشكلة متكررة، ممكن تحتاج فحص الرام بـ MemTest86</div>
+                    </div>
+                </div>
+
+                <!-- مشكلة 7 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span>📶 الواي فاي ينقطع</span>
+                        <span class="accordion-arrow">▼</span>
+                    </div>
+                    <div class="accordion-body">
+                        <strong>خطوات التشخيص:</strong><br>
+                        1️⃣ تأكد من تحديث تعريف كرت الواي فاي<br>
+                        2️⃣ Power Options → أوقف توفير الطاقة للكرت<br>
+                        3️⃣ غيّر WiFi Channel من الراوتر<br>
+                        4️⃣ جرب شبكة 5GHz بدل 2.4GHz<br>
+                        5️⃣ <code>netsh winsock reset</code><br>
+                        6️⃣ <code>netsh int ip reset</code><br>
+                        7️⃣ أعد تشغيل الجهاز<br>
+                        8️⃣ نسِ الشبكة واتصل من جديد<br>
+                        9️⃣ حدّث Firmware الراوتر<br>
+                        🔟 تأكد ما فيه تداخل (ميكروويف، أجهزة بلوتوث)<br>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- اختصارات لوحة المفاتيح -->
+            <div class="tool-card">
+                <h3>⌨️ اختصارات مهمة</h3>
+                
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showSubTab('sc-win', this)">Windows</button>
+                    <button class="tab-btn" onclick="showSubTab('sc-cmd', this)">CMD</button>
+                    <button class="tab-btn" onclick="showSubTab('sc-support', this)">دعم فني</button>
+                </div>
+                
+                <div class="tab-content active" id="subtab-sc-win">
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item">
+                            <span>إدارة المهام</span>
+                            <kbd>Ctrl+Shift+Esc</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إغلاق برنامج</span>
+                            <kbd>Alt+F4</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>قفل الجهاز</span>
+                            <kbd>Win+L</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إدارة الأجهزة</span>
+                            <kbd>Win+X</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إعدادات</span>
+                            <kbd>Win+I</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>مستكشف الملفات</span>
+                            <kbd>Win+E</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>تشغيل</span>
+                            <kbd>Win+R</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>سطر الأوامر</span>
+                            <kbd>Win+R → cmd</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>مدير الأقراص</span>
+                            <kbd>Win+R → diskmgmt.msc</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>الخدمات</span>
+                            <kbd>Win+R → services.msc</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>عارض الأحداث</span>
+                            <kbd>Win+R → eventvwr.msc</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>سياسات المجموعة</span>
+                            <kbd>Win+R → gpedit.msc</kbd>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="subtab-sc-cmd">
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item">
+                            <span>تشغيل كمدير</span>
+                            <kbd>Win+X → A</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>نسخ في CMD</span>
+                            <kbd>Ctrl+C</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>لصق في CMD</span>
+                            <kbd>Ctrl+V</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إيقاف أمر</span>
+                            <kbd>Ctrl+Break</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>أمر سابق</span>
+                            <kbd>↑ سهم</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إكمال تلقائي</span>
+                            <kbd>Tab</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>مسح الشاشة</span>
+                            <kbd>cls</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>خروج</span>
+                            <kbd>exit</kbd>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="subtab-sc-support">
+                    <div class="shortcut-grid">
+                        <div class="shortcut-item">
+                            <span>معلومات النظام</span>
+                            <kbd>Win+R → msinfo32</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>مراقبة الأداء</span>
+                            <kbd>Win+R → perfmon</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>إدارة الحاسوب</span>
+                            <kbd>Win+R → compmgmt.msc</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>اتصالات الشبكة</span>
+                            <kbd>Win+R → ncpa.cpl</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>خصائص النظام</span>
+                            <kbd>Win+Pause</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>مسح القرص</span>
+                            <kbd>Win+R → cleanmgr</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>استعادة النظام</span>
+                            <kbd>Win+R → rstrui</kbd>
+                        </div>
+                        <div class="shortcut-item">
+                            <span>فحص الذاكرة</span>
+                            <kbd>Win+R → mdsched</kbd>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== المراجع ===== -->
+    <div class="section" id="section-reference">
+        <h2 class="section-title">📚 المراجع السريعة</h2>
+        
+        <div class="tools-grid">
+            
+            <!-- منافذ الشبكات -->
+            <div class="tool-card">
+                <h3>🔌 أهم منافذ الشبكات</h3>
+                <div class="search-box">
+                    <input type="text" id="portSearch" placeholder="🔍 ابحث عن منفذ..." oninput="filterPorts()">
+                </div>
+                <ul class="ref-list" id="portList">
+                    <li><span class="port">20/21</span><span class="name">FTP</span><span class="desc">نقل الملفات</span></li>
+                    <li><span class="port">22</span><span class="name">SSH</span><span class="desc">الاتصال الآمن البعيد</span></li>
+                    <li><span class="port">23</span><span class="name">Telnet</span><span class="desc">اتصال بعيد (غير آمن)</span></li>
+                    <li><span class="port">25</span><span class="name">SMTP</span><span class="desc">إرسال البريد الإلكتروني</span></li>
+                    <li><span class="port">53</span><span class="name">DNS</span><span class="desc">خادم أسماء النطاقات</span></li>
+                    <li><span class="port">67/68</span><span class="name">DHCP</span><span class="desc">توزيع عناوين IP تلقائياً</span></li>
+                    <li><span class="port">69</span><span class="name">TFTP</span><span class="desc">نقل ملفات مبسط</span></li>
+                    <li><span class="port">80</span><span class="name">HTTP</span><span class="desc">تصفح الويب</span></li>
+                    <li><span class="port">110</span><span class="name">POP3</span><span class="desc">استقبال البريد</span></li>
+                    <li><span class="port">143</span><span class="name">IMAP</span><span class="desc">استقبال البريد (متقدم)</span></li>
+                    <li><span class="port">161/162</span><span class="name">SNMP</span><span class="desc">إدارة الشبكة</span></li>
+                    <li><span class="port">389</span><span class="name">LDAP</span><span class="desc">دليل الخدمة</span></li>
+                    <li><span class="port">443</span><span class="name">HTTPS</span><span class="desc">ويب آمن (SSL/TLS)</span></li>
+                    <li><span class="port">445</span><span class="name">SMB</span><span class="desc">مشاركة ملفات Windows</span></li>
+                    <li><span class="port">587</span><span class="name">SMTP TLS</span><span class="desc">إرسال بريد آمن</span></li>
+                    <li><span class="port">993</span><span class="name">IMAPS</span><span class="desc">IMAP آمن</span></li>
+                    <li><span class="port">995</span><span class="name">POP3S</span><span class="desc">POP3 آمن</span></li>
+                    <li><span class="port">1433</span><span class="name">MSSQL</span><span class="desc">قاعدة بيانات SQL Server</span></li>
+                    <li><span class="port">3306</span><span class="name">MySQL</span><span class="desc">قاعدة بيانات MySQL</span></li>
+                    <li><span class="port">3389</span><span class="name">RDP</span><span class="desc">سطح المكتب البعيد</span></li>
+                    <li><span class="port">5432</span><span class="name">PostgreSQL</span><span class="desc">قاعدة بيانات PostgreSQL</span></li>
+                    <li><span class="port">5900</span><span class="name">VNC</span><span class="desc">التحكم عن بعد</span></li>
+                    <li><span class="port">6379</span><span class="name">Redis</span><span class="desc">قاعدة بيانات Redis</span></li>
+                    <li><span class="port">8080</span><span class="name">HTTP Proxy</span><span class="desc">بروكسي ويب</span></li>
+                    <li><span class="port">27017</span><span class="name">MongoDB</span><span class="desc">قاعدة بيانات MongoDB</span></li>
+                </ul>
+            </div>
+            
+            <!-- أكواد HTTP -->
+            <div class="tool-card">
+                <h3>🌍 أكواد HTTP</h3>
+                <div class="search-box">
+                    <input type="text" id="httpSearch" placeholder="🔍 ابحث عن كود..." oninput="filterHttp()">
+                </div>
+                <ul class="ref-list" id="httpList">
+                    <li><span class="port result-success">200</span><span class="name">OK</span><span class="desc">الطلب نجح</span></li>
+                    <li><span class="port result-success">201</span><span class="name">Created</span><span class="desc">تم الإنشاء</span></li>
+                    <li><span class="port result-warning">301</span><span class="name">Moved Permanently</span><span class="desc">تم النقل دائماً</span></li>
+                    <li><span class="port result-warning">302</span><span class="name">Found</span><span class="desc">تحويل مؤقت</span></li>
+                    <li><span class="port result-warning">304</span><span class="name">Not Modified</span><span class="desc">لم يتغير (كاش)</span></li>
+                    <li><span class="port result-error">400</span><span class="name">Bad Request</span><span class="desc">طلب خاطئ</span></li>
+                    <li><span class="port result-error">401</span><span class="name">Unauthorized</span><span class="desc">غير مصرح (تسجيل دخول)</span></li>
+                    <li><span class="port result-error">403</span><span class="name">Forbidden</span><span class="desc">ممنوع الوصول</span></li>
+                    <li><span class="port result-error">404</span><span class="name">Not Found</span><span class="desc">الصفحة غير موجودة</span></li>
+                    <li><span class="port result-error">405</span><span class="name">Method Not Allowed</span><span class="desc">طريقة غير مسموحة</span></li>
+                    <li><span class="port result-error">408</span><span class="name">Request Timeout</span><span class="desc">انتهت مهلة الطلب</span></li>
+                    <li><span class="port result-error">429</span><span class="name">Too Many Requests</span><span class="desc">طلبات كثيرة جداً</span></li>
+                    <li><span class="port result-error">500</span><span class="name">Internal Server Error</span><span class="desc">خطأ في الخادم</span></li>
+                    <li><span class="port result-error">502</span><span class="name">Bad Gateway</span><span class="desc">بوابة خاطئة</span></li>
+                    <li><span class="port result-error">503</span><span class="name">Service Unavailable</span><span class="desc">الخدمة غير متوفرة</span></li>
+                    <li><span class="port result-error">504</span><span class="name">Gateway Timeout</span><span class="desc">انتهت مهلة البوابة</span></li>
+                </ul>
+            </div>
+            
+            <!-- كابلات الشبكة -->
+            <div class="tool-card">
+                <h3>🔗 أنواع كابلات الشبكة</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>النوع</th>
+                            <th>السرعة</th>
+                            <th>المسافة</th>
+                            <th>الاستخدام</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Cat5</td>
+                            <td>100 Mbps</td>
+                            <td>100m</td>
+                            <td>شبكات قديمة</td>
+                        </tr>
+                        <tr>
+                            <td>Cat5e</td>
+                            <td>1 Gbps</td>
+                            <td>100m</td>
+                            <td>شبكات منزلية</td>
+                        </tr>
+                        <tr>
+                            <td>Cat6</td>
+                            <td>1/10 Gbps</td>
+                            <td>55-100m</td>
+                            <td>شبكات مكتبية</td>
+                        </tr>
+                        <tr>
+                            <td>Cat6a</td>
+                            <td>10 Gbps</td>
+                            <td>100m</td>
+                            <td>شبكات احترافية</td>
+                        </tr>
+                        <tr>
+                            <td>Cat7</td>
+                            <td>10 Gbps</td>
+                            <td>100m</td>
+                            <td>مراكز بيانات</td>
+                        </tr>
+                        <tr>
+                            <td>Cat8</td>
+                            <td>25/40 Gbps</td>
+                            <td>30m</td>
+                            <td>مراكز بيانات</td>
+                        </tr>
+                        <tr>
+                            <td>Fiber SM</td>
+                            <td>100+ Gbps</td>
+                            <td>80km+</td>
+                            <td>مسافات طويلة</td>
+                        </tr>
+                        <tr>
+                            <td>Fiber MM</td>
+                            <td>10-100 Gbps</td>
+                            <td>2km</td>
+                            <td>مراكز بيانات</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="tip-box">
+                    💡 <strong>T568A:</strong> أبيض/أخضر، أخضر، أبيض/برتقالي، أزرق، أبيض/أزرق، برتقالي، أبيض/بني، بني<br>
+                    💡 <strong>T568B:</strong> أبيض/برتقالي، برتقالي، أبيض/أخضر، أزرق، أبيض/أزرق، أخضر، أبيض/بني، بني
+                </div>
+            </div>
+            
+            <!-- أنظمة التشغيل -->
+            <div class="tool-card">
+                <h3>💿 أنظمة التشغيل</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>النظام</th>
+                            <th>النوع</th>
+                            <th>الاستخدام</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Windows Server</td>
+                            <td>خادم</td>
+                            <td>Active Directory, DNS, DHCP</td>
+                        </tr>
+                        <tr>
+                            <td>Ubuntu Server</td>
+                            <td>خادم</td>
+                            <td>ويب، سحابة، containers</td>
+                        </tr>
+                        <tr>
+                            <td>CentOS / Rocky</td>
+                            <td>خادم</td>
+                            <td>خوادم مؤسسية</td>
+                        </tr>
+                        <tr>
+                            <td>Windows 10/11</td>
+                            <td>سطح مكتب</td>
+                            <td>مستخدمين عاديين</td>
+                        </tr>
+                        <tr>
+                            <td>Ubuntu Desktop</td>
+                            <td>سطح مكتب</td>
+                            <td>مطورين، مستخدمين</td>
+                        </tr>
+                        <tr>
+                            <td>VMware ESXi</td>
+                            <td>افتراضي</td>
+                            <td>Virtualization</td>
+                        </tr>
+                        <tr>
+                            <td>Proxmox</td>
+                            <td>افتراضي</td>
+                            <td>Virtualization مجاني</td>
+                        </tr>
+                        <tr>
+                            <td>pfSense</td>
+                            <td>جدار ناري</td>
+                            <td>حماية شبكات</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== أدوات عامة ===== -->
+    <div class="section" id="section-tools">
+        <h2 class="section-title">🛠️ أدوات عامة</h2>
+        
+        <div class="tools-grid">
+            
+            <!-- مولد كلمات المرور -->
+            <div class="tool-card">
+                <h3>🔑 مولد كلمات مرور قوية</h3>
+                <label>طول كلمة المرور:</label>
+                <input type="range" id="passLen" min="8" max="64" value="16" 
+                    oninput="document.getElementById('passLenVal').textContent=this.value">
+                <div style="text-align:center; color:var(--primary); font-size:1.3em; font-weight:bold;" id="passLenVal">16</div>
+                
+                <label style="margin-top:15px;">الخيارات:</label>
+                <label><input type="checkbox" id="pUpper" checked> أحرف كبيرة (A-Z)</label>
+                <label><input type="checkbox" id="pLower" checked> أحرف صغيرة (a-z)</label>
+                <label><input type="checkbox" id="pNumbers" checked> أرقام (0-9)</label>
+                <label><input type="checkbox" id="pSymbols" checked> رموز (!@#$%^&*)</label>
+                
+                <button class="btn btn-primary" onclick="generatePassword()">
+                    🔑 توليد كلمة مرور
+                </button>
+                
+                <div class="result-box" id="passGenResult" style="font-size:1.3em; text-align:center; color:var(--success);"></div>
+                <div id="passStrength" style="margin-top:10px; text-align:center;"></div>
+            </div>
+            
+            <!-- تشفير/فك تشفير -->
+            <div class="tool-card">
+                <h3>🔐 تشفير Base64</h3>
+                <label>النص:</label>
+                <textarea id="b64Input" placeholder="اكتب أو الصق النص هنا..."></textarea>
+                
+                <div class="input-row">
+                    <button class="btn btn-primary" onclick="encodeB64()">🔒 تشفير</button>
+                    <button class="btn btn-secondary" onclick="decodeB64()">🔓 فك التشفير</button>
+                </div>
+                
+                <div class="result-box" id="b64Result"></div>
+            </div>
+            
+            <!-- عداد الحروف -->
+            <div class="tool-card">
+                <h3>📊 عداد الحروف والكلمات</h3>
+                <textarea id="textCounter" placeholder="اكتب النص هنا..." oninput="countChars()" style="height:150px;"></textarea>
+                
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px;">
+                    <div style="background:rgba(0,212,255,0.1); padding:15px; border-radius:10px; text-align:center;">
+                        <div style="font-size:1.5em; font-weight:bold; color:var(--primary);" id="charCount">0</div>
+                        <div style="color:#888; font-size:0.85em;">حرف</div>
+                    </div>
+                    <div style="background:rgba(123,47,247,0.1); padding:15px; border-radius:10px; text-align:center;">
+                        <div style="font-size:1.5em; font-weight:bold; color:var(--secondary);" id="wordCount">0</div>
+                        <div style="color:#888; font-size:0.85em;">كلمة</div>
+                    </div>
+                    <div style="background:rgba(46,204,113,0.1); padding:15px; border-radius:10px; text-align:center;">
+                        <div style="font-size:1.5em; font-weight:bold; color:var(--success);" id="lineCount">0</div>
+                        <div style="color:#888; font-size:0.85em;">سطر</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- فاحص عنوان IP -->
+            <div class="tool-card">
+                <h3>🔍 فاحص عنوان IP</h3>
+                <label>أدخل عنوان IP:</label>
+                <input type="text" id="ipCheck" placeholder="192.168.1.1" dir="ltr">
+                
+                <button class="btn btn-primary" onclick="checkIP()">
+                    🔍 فحص
+                </button>
+                
+                <div class="result-box" id="ipCheckResult"></div>
+            </div>
+            
+            <!-- تحويل الوحدات -->
+            <div class="tool-card">
+                <h3>📏 محول وحدات التخزين</h3>
+                <div class="input-row">
+                    <div>
+                        <label>القيمة:</label>
+                        <input type="number" id="storageVal" value="1" dir="ltr">
+                    </div>
+                    <div>
+                        <label>من:</label>
+                        <select id="storageFrom">
+                            <option value="b">بايت (B)</option>
+                            <option value="KB">كيلوبايت (KB)</option>
+                            <option value="MB" selected>ميجابايت (MB)</option>
+                            <option value="GB">جيجابايت (GB)</option>
+                            <option value="TB">تيرابايت (TB)</option>
+                            <option value="PB">بيتابايت (PB)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" onclick="convertStorage()">
+                    📏 تحويل
+                </button>
+                
+                <div class="result-box" id="storageResult"></div>
+            </div>
+            
+            <!-- مولد MAC عشوائي -->
+            <div class="tool-card">
+                <h3>🏷️ مولد عنوان MAC عشوائي</h3>
+                <label>عدد العناوين:</label>
+                <input type="number" id="macCount" value="5" min="1" max="20" dir="ltr">
+                
+                <button class="btn btn-primary" onclick="generateMAC()">
+                    🏷️ توليد
+                </button>
+                
+                <div class="result-box" id="macResult"></div>
+            </div>
+            
+        </div>
+    </div>
+    
+</div>
+
+<!-- الفوتر -->
+<footer>
+    <div class="footer-links">
+        <a href="#" onclick="showSection('home')">🏠 الرئيسية</a>
+        <a href="#" onclick="showSection('network')">🌍 أدوات الشبكات</a>
+        <a href="#" onclick="showSection('commands')">💻 أوامر النظام</a>
+        <a href="#" onclick="showSection('support')">🔧 الدعم الفني</a>
+        <a href="#" onclick="showSection('reference')">📚 المراجع</a>
+    </div>
+    <p>🌐 أدوات مهندس الشبكات والدعم الفني</p>
+    <p style="margin-top:10px;">صنع بـ ❤️ للمجتمع التقني العربي</p>
+    <p style="margin-top:5px;">🔓 مفتوح المصدر - استخدمه وشاركه بحرية</p>
+</footer>
+
+<script>
+// ===== التنقل بين الأقسام =====
+function showSection(name) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('section-' + name).classList.add('active');
+    
+    document.querySelectorAll('#mainNav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== التبويبات =====
+function showTab(tabId, btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const parent = btn.closest('.section');
+    parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+}
+
+function showSubTab(tabId, btn) {
+    btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const parent = btn.closest('.tool-card');
+    parent.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('subtab-' + tabId).classList.add('active');
+}
+
+// ===== الأكورديون =====
+function toggleAccordion(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+}
+
+// ===== الإشعارات =====
+function showNotification(msg) {
+    const n = document.getElementById('notification');
+    n.textContent = msg;
+    n.classList.add('show');
+    setTimeout(() => n.classList.remove('show'), 2500);
+}
+
+// ===== نسخ الأوامر =====
+function copyCmd(btn) {
+    const code = btn.parentElement.querySelector('code').textContent;
+    navigator.clipboard.writeText(code);
+    showNotification('✅ تم نسخ الأوامر!');
+}
+
+// ===== الساعة =====
+function updateClock() {
+    const now = new Date();
+    const time = now.toLocaleTimeString('ar-SA', {hour12: false});
+    const date = now.toLocaleDateString('ar-SA', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+    });
+    document.getElementById('liveClock').textContent = time;
+    document.getElementById('liveDate').textContent = date;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ===== حاسبة Subnet =====
+function calculateSubnet() {
+    const ipStr = document.getElementById('ipAddress').value.trim();
+    const cidr = parseInt(document.getElementById('cidr').value);
+    
+    if (!isValidIP(ipStr)) {
+        document.getElementById('subnetResult').innerHTML = '<span class="result-error">❌ عنوان IP غير صالح</span>';
+        return;
+    }
+    
+    const ipParts = ipStr.split('.').map(Number);
+    const ipNum = (ipParts[0] << 24) + (ipParts[1] << 16) + (ipParts[2] << 8) + ipParts[3];
+    
+    const mask = ~((1 << (32 - cidr)) - 1) >>> 0;
+    const network = (ipNum & mask) >>> 0;
+    const broadcast = (network | (~mask >>> 0)) >>> 0;
+    const firstHost = network + 1;
+    const lastHost = broadcast - 1;
+    const totalHosts = Math.pow(2, 32 - cidr);
+    const usableHosts = totalHosts - 2;
+    
+    const numToIP = (num) => [
+        (num >>> 24) & 0xFF,
+        (num >>> 16) & 0xFF,
+        (num >>> 8) & 0xFF,
+        num & 0xFF
+    ].join('.');
+    
+    const maskIP = numToIP(mask);
+    const wildcard = numToIP(~mask >>> 0);
+    
+    let ipClass = '';
+    if (ipParts[0] <= 127) ipClass = 'A';
+    else if (ipParts[0] <= 191) ipClass = 'B';
+    else if (ipParts[0] <= 223) ipClass = 'C';
+    else if (ipParts[0] <= 239) ipClass = 'D (Multicast)';
+    else ipClass = 'E (Experimental)';
+    
+    let isPrivate = '';
+    if (ipParts[0] === 10 || 
+        (ipParts[0] === 172 && ipParts[1] >= 16 && ipParts[1] <= 31) ||
+        (ipParts[0] === 192 && ipParts[1] === 168)) {
+        isPrivate = '✅ خاص (Private)';
+    } else {
+        isPrivate = '🌍 عام (Public)';
+    }
+    
+    let result = `
+╔══════════════════════════════════════╗
+║       🧮 نتائج حسابات Subnet        ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  عنوان IP:      <span class="result-highlight">${ipStr}/${cidr}</span>
+║  الفئة:         <span class="result-highlight">${ipClass}</span>
+║  النوع:         <span class="result-highlight">${isPrivate}</span>
+║                                      ║
+║  قناع الشبكة:   <span class="result-highlight">${maskIP}</span>
+║  Wildcard:      <span class="result-highlight">${wildcard}</span>
+║                                      ║
+║  عنوان الشبكة:  <span class="result-success">${numToIP(network)}</span>
+║  عنوان البث:    <span class="result-warning">${numToIP(broadcast)}</span>
+║                                      ║
+║  أول جهاز:      <span class="result-success">${numToIP(firstHost)}</span>
+║  آخر جهاز:      <span class="result-success">${numToIP(lastHost)}</span>
+║                                      ║
+║  إجمالي الأجهزة: <span class="result-highlight">${totalHosts.toLocaleString()}</span>
+║  أجهزة قابلة:    <span class="result-highlight">${usableHosts.toLocaleString()}</span>
+║                                      ║
+╚══════════════════════════════════════╝`;
+    
+    document.getElementById('subnetResult').innerHTML = result;
+}
+
+function isValidIP(ip) {
+    const parts = ip.split('.');
+    if (parts.length !== 4) return false;
+    return parts.every(p => {
+        const n = parseInt(p);
+        return !isNaN(n) && n >= 0 && n <= 255 && p === n.toString();
+    });
+}
+
+// ===== محول الأنظمة العددية =====
+function convertNumber() {
+    const input = document.getElementById('numInput').value.trim();
+    const from = document.getElementById('numFrom').value;
+    
+    let decimal;
+    try {
+        switch(from) {
+            case 'dec': decimal = parseInt(input, 10); break;
+            case 'bin': decimal = parseInt(input, 2); break;
+            case 'hex': decimal = parseInt(input, 16); break;
+            case 'oct': decimal = parseInt(input, 8); break;
+        }
+        if (isNaN(decimal)) throw 'invalid';
+    } catch {
+        document.getElementById('numResult').innerHTML = '<span class="result-error">❌ رقم غير صالح</span>';
+        return;
+    }
+    
+    const result = `
+┌──────────────────────────────┐
+│  🔄 نتائج التحويل            │
+├──────────────────────────────┤
+│                              │
+│  📌 عشري (DEC):  <span class="result-highlight">${decimal}</span>
+│  📌 ثنائي (BIN): <span class="result-highlight">${decimal.toString(2)}</span>
+│  📌 ثماني (OCT): <span class="result-highlight">${decimal.toString(8)}</span>
+│  📌 سداسي (HEX): <span class="result-highlight">${decimal.toString(16).toUpperCase()}</span>
+│                              │
+│  بالبايت: <span class="result-success">${decimal.toString(2).padStart(8, '0')}</span>
+└──────────────────────────────┘`;
+    
+    document.getElementById('numResult').innerHTML = result;
+}
+
+// ===== حاسبة عرض النطاق =====
+function calculateBandwidth() {
+    const size = parseFloat(document.getElementById('dataSize').value);
+    const sizeUnit = document.getElementById('dataUnit').value;
+    const bw = parseFloat(document.getElementById('bandwidth').value);
+    const bwUnit = document.getElementById('bandwidthUnit').value;
+    
+    let sizeInBits;
+    switch(sizeUnit) {
+        case 'bits': sizeInBits = size; break;
+        case 'bytes': sizeInBits = size * 8; break;
+        case 'KB': sizeInBits = size * 8 * 1024; break;
+        case 'MB': sizeInBits = size * 8 * 1024 * 1024; break;
+        case 'GB': sizeInBits = size * 8 * 1024 * 1024 * 1024; break;
+        case 'TB': sizeInBits = size * 8 * 1024 * 1024 * 1024 * 1024; break;
+    }
+    
+    let bwInBps;
+    switch(bwUnit) {
+        case 'Kbps': bwInBps = bw * 1000; break;
+        case 'Mbps': bwInBps = bw * 1000000; break;
+        case 'Gbps': bwInBps = bw * 1000000000; break;
+    }
+    
+    const seconds = sizeInBits / bwInBps;
+    
+    let timeStr;
+    if (seconds < 60) {
+        timeStr = `${seconds.toFixed(2)} ثانية`;
+    } else if (seconds < 3600) {
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        timeStr = `${mins} دقيقة و ${secs} ثانية`;
+    } else if (seconds < 86400) {
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        timeStr = `${hrs} ساعة و ${mins} دقيقة`;
+    } else {
+        const days = Math.floor(seconds / 86400);
+        const hrs = Math.floor((seconds % 86400) / 3600);
+        timeStr = `${days} يوم و ${hrs} ساعة`;
+    }
+    
+    const result = `
+┌──────────────────────────────────┐
+│  📊 نتائج حساب وقت التحميل     │
+├──────────────────────────────────┤
+│                                  │
+│  حجم البيانات: <span class="result-highlight">${size} ${sizeUnit}</span>
+│  السرعة:       <span class="result-highlight">${bw} ${bwUnit}</span>
+│                                  │
+│  ⏱️ الوقت المطلوب:
+│  <span class="result-success" style="font-size:1.2em;">${timeStr}</span>
+│                                  │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('bandwidthResult').innerHTML = result;
+}
+
+// ===== IP إلى ثنائي =====
+function ipToBinary() {
+    const ip = document.getElementById('ipToBin').value.trim();
+    if (!isValidIP(ip)) {
+        document.getElementById('ipBinResult').innerHTML = '<span class="result-error">❌ عنوان IP غير صالح</span>';
+        return;
+    }
+    
+    const parts = ip.split('.').map(Number);
+    const binary = parts.map(p => p.toString(2).padStart(8, '0'));
+    
+    let result = `
+┌──────────────────────────────────┐
+│  🔢 IP إلى ثنائي                 │
+├──────────────────────────────────┤
+│                                  │
+│  العشري:  <span class="result-highlight">${ip}</span>`;
+    
+    parts.forEach((p, i) => {
+        result += `\n│  octet ${i+1}: <span class="result-success">${binary[i]}</span>  (${p})`;
+    });
+    
+    result += `
+│                                  │
+│  ثنائي كامل:                     │
+│  <span class="result-highlight">${binary.join(' . ')}</span>
+│                                  │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('ipBinResult').innerHTML = result;
+}
+
+// ===== حاسبة عدد الأجهزة =====
+function calculateHosts() {
+    const cidr = parseInt(document.getElementById('hostCidr').value);
+    const total = Math.pow(2, 32 - cidr);
+    const usable = total - 2;
+    const mask = ~((1 << (32 - cidr)) - 1) >>> 0;
+    const maskIP = [
+        (mask >>> 24) & 0xFF,
+        (mask >>> 16) & 0xFF,
+        (mask >>> 8) & 0xFF,
+        mask & 0xFF
+    ].join('.');
+    
+    const result = `
+┌──────────────────────────────────┐
+│  📐 /${cidr}                           │
+├──────────────────────────────────┤
+│                                  │
+│  قناع الشبكة: <span class="result-highlight">${maskIP}</span>
+│                                  │
+│  إجمالي العناوين: <span class="result-highlight">${total.toLocaleString()}</span>
+│  عناوين قابلة:    <span class="result-success">${usable.toLocaleString()}</span>
+│  (ناقص 2: شبكة + بث)           │
+│                                  │
+│  بتات الشبكة: ${cidr} bits              │
+│  بتات الأجهزة: ${32 - cidr} bits              │
+│                                  │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('hostResult').innerHTML = result;
+}
+
+// ===== حاسبة RAID =====
+function calculateRAID() {
+    const disks = parseInt(document.getElementById('raidDisks').value);
+    const diskSize = parseFloat(document.getElementById('raidSize').value);
+    const raidType = document.getElementById('raidType').value;
+    
+    let usable, redundancy, minDisks, description;
+    
+    switch(raidType) {
+        case '0':
+            usable = disks * diskSize;
+            redundancy = '❌ لا يوجد حماية';
+            minDisks = 2;
+            description = 'توزيع البيانات - سرعة عالية بدون حماية';
+            break;
+        case '1':
+            usable = diskSize;
+            redundancy = `✅ تحمل فشل ${disks - 1} قرص`;
+            minDisks = 2;
+            description = 'نسخ متطابق - حماية عالية';
+            break;
+        case '5':
+            usable = (disks - 1) * diskSize;
+            redundancy = '✅ تحمل فشل قرص واحد';
+            minDisks = 3;
+            description = 'توزيع + تكافؤ - توازن بين السرعة والحماية';
+            break;
+        case '6':
+            usable = (disks - 2) * diskSize;
+            redundancy = '✅ تحمل فشل قرصين';
+            minDisks = 4;
+            description = 'تكافؤ مزدوج - حماية عالية';
+            break;
+        case '10':
+            usable = (disks / 2) * diskSize;
+            redundancy = '✅ تحمل فشل قرص من كل مرآة';
+            minDisks = 4;
+            description = 'مرآة + توزيع - أفضل أداء وحماية';
+            break;
+    }
+    
+    if (disks < minDisks) {
+        document.getElementById('raidResult').innerHTML = 
+            `<span class="result-error">❌ RAID ${raidType} يحتاج ${minDisks} أقراص على الأقل</span>`;
+        return;
+    }
+    
+    const result = `
+┌──────────────────────────────────┐
+│  💽 RAID ${raidType}                       │
+├──────────────────────────────────┤
+│                                  │
+│  عدد الأقراص:    <span class="result-highlight">${disks}</span>
+│  حجم كل قرص:     <span class="result-highlight">${diskSize} GB</span>
+│  السعة الكلية:    <span class="result-highlight">${(disks * diskSize).toLocaleString()} GB</span>
+│                                  │
+│  ✅ السعة المتاحة: <span class="result-success">${usable.toLocaleString()} GB</span>
+│  الحماية:        ${redundancy}
+│                                  │
+│  الوصف: ${description}
+│                                  │
+│  الحد الأدنى: ${minDisks} أقراص             │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('raidResult').innerHTML = result;
+}
+
+// ===== مولد كلمات المرور =====
+function generatePassword() {
+    const len = parseInt(document.getElementById('passLen').value);
+    const upper = document.getElementById('pUpper').checked;
+    const lower = document.getElementById('pLower').checked;
+    const numbers = document.getElementById('pNumbers').checked;
+    const symbols = document.getElementById('pSymbols').checked;
+    
+    let chars = '';
+    if (upper) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    if (lower) chars += 'abcdefghijklmnopqrstuvwxyz';
+    if (numbers) chars += '0123456789';
+    if (symbols) chars += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+    
+    if (chars === '') {
+        document.getElementById('passGenResult').innerHTML = '<span class="result-error">❌ اختر نوع واحد على الأقل</span>';
+        return;
+    }
+    
+    let password = '';
+    for (let i = 0; i < len; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+    }
+    
+    document.getElementById('passGenResult').textContent = password;
+    
+    // قوة كلمة المرور
+    let strength = 0;
+    if (len >= 8) strength++;
+    if (len >= 12) strength++;
+    if (len >= 16) strength++;
+    if (upper && lower) strength++;
+    if (numbers) strength++;
+    if (symbols) strength++;
+    
+    let strengthText, strengthColor;
+    if (strength <= 2) { strengthText = '🔴 ضعيفة'; strengthColor = '#ff6b6b'; }
+    else if (strength <= 4) { strengthText = '🟡 متوسطة'; strengthColor = '#f39c12'; }
+    else { strengthText = '🟢 قوية جداً'; strengthColor = '#2ecc71'; }
+    
+    document.getElementById('passStrength').innerHTML = 
+        `<span style="color:${strengthColor}; font-weight:bold;">${strengthText}</span>`;
+}
+
+// ===== Base64 =====
+function encodeB64() {
+    const text = document.getElementById('b64Input').value;
+    try {
+        const encoded = btoa(unescape(encodeURIComponent(text)));
+        document.getElementById('b64Result').textContent = encoded;
+    } catch {
+        document.getElementById('b64Result').innerHTML = '<span class="result-error">❌ خطأ في التشفير</span>';
+    }
+}
+
+function decodeB64() {
+    const text = document.getElementById('b64Input').value;
+    try {
+        const decoded = decodeURIComponent(escape(atob(text)));
+        document.getElementById('b64Result').textContent = decoded;
+    } catch {
+        document.getElementById('b64Result').innerHTML = '<span class="result-error">❌ نص غير صالح</span>';
+    }
+}
+
+// ===== عداد الحروف =====
+function countChars() {
+    const text = document.getElementById('textCounter').value;
+    document.getElementById('charCount').textContent = text.length;
+    document.getElementById('wordCount').textContent = text.trim() ? text.trim().split(/\s+/).length : 0;
+    document.getElementById('lineCount').textContent = text ? text.split('\n').length : 0;
+}
+
+// ===== فاحص IP =====
+function checkIP() {
+    const ip = document.getElementById('ipCheck').value.trim();
+    
+    if (!isValidIP(ip)) {
+        document.getElementById('ipCheckResult').innerHTML = '<span class="result-error">❌ عنوان IP غير صالح</span>';
+        return;
+    }
+    
+    const parts = ip.split('.').map(Number);
+    
+    let ipClass, isPrivate, isLoopback, isAPIPA, note;
+    
+    if (parts[0] <= 127) ipClass = 'A';
+    else if (parts[0] <= 191) ipClass = 'B';
+    else if (parts[0] <= 223) ipClass = 'C';
+    else if (parts[0] <= 239) ipClass = 'D (Multicast)';
+    else ipClass = 'E (Experimental)';
+    
+    isLoopback = parts[0] === 127;
+    isAPIPA = parts[0] === 169 && parts[1] === 254;
+    
+    isPrivate = (
+        parts[0] === 10 ||
+        (parts[0] === 172 && parts[1] >= 16 && parts[1] <= 31) ||
+        (parts[0] === 192 && parts[1] === 168)
+    );
+    
+    note = '';
+    if (isLoopback) note = '🔄 عنوان Loopback (الجهاز نفسه)';
+    else if (isAPIPA) note = '⚠️ عنوان APIPA - لم يحصل على DHCP';
+    else if (isPrivate) note = '✅ عنوان خاص (شبكة داخلية)';
+    else if (ipClass.includes('Multicast')) note = '📡 عنوان Multicast';
+    else note = '🌍 عنوان عام (إنترنت)';
+    
+    const result = `
+┌──────────────────────────────────┐
+│  🔍 فحص عنوان IP                │
+├──────────────────────────────────┤
+│                                  │
+│  العنوان:    <span class="result-highlight">${ip}</span>
+│  الفئة:      <span class="result-highlight">${ipClass}</span>
+│  Loopback:   ${isLoopback ? '✅ نعم' : '❌ لا'}
+│  خاص:       ${isPrivate ? '✅ نعم' : '❌ لا'}
+│  APIPA:     ${isAPIPA ? '⚠️ نعم' : '❌ لا'}
+│                                  │
+│  ${note}
+│                                  │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('ipCheckResult').innerHTML = result;
+}
+
+// ===== محول وحدات التخزين =====
+function convertStorage() {
+    const val = parseFloat(document.getElementById('storageVal').value);
+    const from = document.getElementById('storageFrom').value;
+    
+    const units = {
+        'b': 1,
+        'KB': 1024,
+        'MB': 1024 * 1024,
+        'GB': 1024 * 1024 * 1024,
+        'TB': 1024 * 1024 * 1024 * 1024,
+        'PB': 1024 * 1024 * 1024 * 1024 * 1024
+    };
+    
+    const inBytes = val * units[from];
+    
+    let result = `
+┌──────────────────────────────────┐
+│  📏 تحويل وحدات التخزين          │
+├──────────────────────────────────┤
+│                                  │
+│  القيمة المدخلة: <span class="result-highlight">${val} ${from}</span>
+│                                  │`;
+    
+    for (const [unit, factor] of Object.entries(units)) {
+        const converted = inBytes / factor;
+        let display;
+        if (converted === 0) display = '0';
+        else if (converted < 0.001) display = converted.toExponential(3);
+        else if (Number.isInteger(converted)) display = converted.toLocaleString();
+        else display = converted.toFixed(6).replace(/\.?0+$/, '');
+        
+        result += `\n│  ${unit.padEnd(4)} = <span class="result-success">${display}</span>`;
+    }
+    
+    result += `
+│                                  │
+└──────────────────────────────────┘`;
+    
+    document.getElementById('storageResult').innerHTML = result;
+}
+
+// ===== مولد MAC =====
+function generateMAC() {
+    const count = parseInt(document.getElementById('macCount').value) || 5;
+    let result = '┌──────────────────────────────────┐\n';
+    result += '│  🏷️ عناوين MAC عشوائية         │\n';
+    result += '├──────────────────────────────────┤\n│                                  │\n';
+    
+    for (let i = 0; i < count; i++) {
+        let mac = [];
+        for (let j = 0; j < 6; j++) {
+            mac.push(Math.floor(Math.random() * 256).toString(16).padStart(2, '0').toUpperCase());
+        }
+        result += `│  ${i + 1}. <span class="result-highlight">${mac.join(':')}</span>\n`;
+    }
+    
+    result += '│                                  │\n└──────────────────────────────────┘';
+    document.getElementById('macResult').innerHTML = result;
+}
+
+// ===== فلترة المنافذ =====
+function filterPorts() {
+    const search = document.getElementById('portSearch').value.toLowerCase();
+    document.querySelectorAll('#portList li').forEach(li => {
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(search) ? '' : 'none';
+    });
+}
+
+// ===== فلترة أكواد HTTP =====
+function filterHttp() {
+    const search = document.getElementById('httpSearch').value.toLowerCase();
+    document.querySelectorAll('#httpList li').forEach(li => {
+        const text = li.textContent.toLowerCase();
+        li.style.display = text.includes(search) ? '' : 'none';
+    });
+}
+</script>
+
+</body>
+</html>
